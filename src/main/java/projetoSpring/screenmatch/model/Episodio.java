@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonAlias;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.zip.DataFormatException;
 
 
@@ -13,6 +15,8 @@ public class Episodio {
     Integer numero;
     Double avaliacao;
     LocalDate dataLancamento;
+
+
 
     public Episodio(Integer numeroTemporada, DadosEpisodio dadosEpisodio) {
         this.temporada = numeroTemporada;
