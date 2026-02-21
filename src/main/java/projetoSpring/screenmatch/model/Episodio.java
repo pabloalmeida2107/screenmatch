@@ -1,6 +1,7 @@
 package projetoSpring.screenmatch.model;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -8,13 +9,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.zip.DataFormatException;
 
-
+@Entity
+@Table(name = "episodios")
 public class Episodio {
-    Integer temporada;
-    String titulo;
-    Integer numero;
-    Double avaliacao;
-    LocalDate dataLancamento;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private Integer temporada;
+    private String titulo;
+    private Integer numero;
+    private Double avaliacao;
+    private LocalDate dataLancamento;
+
+    @ManyToOne
+    private Serie series;
+
+    public Episodio(){}
 
 
 
@@ -37,6 +48,22 @@ public class Episodio {
             this.dataLancamento = null;
 
         }
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Serie getSeries() {
+        return series;
+    }
+
+    public void setSerie(Serie serie) {
+        this.series = serie;
     }
 
     public Integer getTemporada() {

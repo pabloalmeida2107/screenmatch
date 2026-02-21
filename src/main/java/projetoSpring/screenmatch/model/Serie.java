@@ -21,6 +21,7 @@ public class Serie {
 
 
     private Double avaliacao;
+
     @Enumerated(EnumType.STRING)
     private Categoria genero;
 
@@ -30,7 +31,7 @@ public class Serie {
 
     private String sinopse;
 
-    @Transient
+    @OneToMany(mappedBy = "series", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Episodio> episodios = new ArrayList<>();
 
     public Serie(){
@@ -112,6 +113,15 @@ public class Serie {
         this.sinopse = sinopse;
     }
 
+    public List<Episodio> getEpisodios() {
+        return episodios;
+    }
+
+    public void setEpisodios(List<Episodio> episodios) {
+        episodios.forEach(e -> e.setSerie(this));
+        this.episodios = episodios;
+    }
+
     @Override
     public String toString() {
         return
@@ -121,7 +131,8 @@ public class Serie {
                 ", avaliacao=" + avaliacao +
                 ", atores='" + atores + '\'' +
                 ", poster='" + poster + '\'' +
-                ", sinopse = '" + sinopse + '\'' ;
+                ", sinopse = '" + sinopse + '\''+
+                ", episodios= '" + episodios+ '\'' ;
 
     }
 }
